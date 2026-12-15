@@ -8,9 +8,9 @@
   "info_url": "https://supracraft.github.io/VanillaCord/releases/2.8/",
   "artifact": {
     "name": "VanillaCord.jar",
-    "download_url": "https://github.com/SupraCraft/VanillaCord/releases/download/v2.8/VanillaCord.jar",
-    "sha256": "835ac894945814047326d00556c30163bada6306a36544a28a5035c22a51fff6"
+    "sha256": "835ac894945814047326d00556c30163bada6306a36544a28a5035c22a51fff6",
+    "available": false
   },
   "legacy_naming": true,
-  "summary": "Previous stable VanillaCord release. The next stable release adopts SupraCraft canonical artifact naming and release provenance."
+  "summary": "Previous stable VanillaCord release (historical). Its artifact is not published in this repository; the next stable release adopts SupraCraft canonical artifact naming and release provenance."
 }

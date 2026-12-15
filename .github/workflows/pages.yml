@@ -2,7 +2,7 @@ name: pages
 
 on:
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - 'PROJECT_CONTRACT.json'
       - 'PUBLIC_SURFACE.json'

@@ -2,7 +2,7 @@ name: public-site-readiness
 
 on:
   pull_request:
-    branches: [master]
+    branches: [master, main]
     paths:
       - 'PROJECT_CONTRACT.json'
       - 'PUBLIC_SURFACE.json'
@@ -21,7 +21,7 @@ on:
       - '.github/workflows/public-site-readiness.yml'
       - '.github/workflows/pages.yml'
   push:
-    branches: [master]
+    branches: [master, main]
     paths:
       - 'PROJECT_CONTRACT.json'
       - 'PUBLIC_SURFACE.json'

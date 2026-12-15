@@ -155,8 +155,12 @@ def release_html(release, supported, base, canonical_base):
     checksum = artifact.get("sha256") or "See release checksums"
     bridge = f'<p><strong>Bridge:</strong> <code>{html.escape(release["bridge_version"])}</code></p>' if release.get("bridge_version") else ""
     table = support_table_html(supported, release.get("minecraft_support", []), f"Minecraft qualification for VanillaCord {version}")
-    download = external_link(artifact["download_url"], f'Download {artifact["name"]}', "download-artifact", "artifact-download", "button primary")
-    body = f'''<div class="eyebrow">Stable release</div><h1>VanillaCord {html.escape(version)}</h1><p>{html.escape(release.get("summary", "Stable VanillaCord release."))}</p><div class="card"><h2>Download</h2><p>{download}</p><p class="quiet">SHA-256: <code>{html.escape(checksum)}</code></p>{bridge}</div><h2>Supported Minecraft releases</h2><p>Supported means this release patched the Mojang server, produced a readable JAR, and booted it on the listed Java runtime during stable qualification.</p>{table}<div class="card"><h2>Automation</h2><div class="link-list">{resource_link(base, 'releases/stable.json', 'stable.json', 'machine-stable-json')}{resource_link(base, 'releases/stable.txt', 'stable.txt', 'machine-stable-text')}{resource_link(base, 'releases/stable-url.txt', 'stable-url.txt', 'machine-stable-url')}</div></div>'''
+    if artifact.get("download_url"):
+        label = f'Download {artifact["name"]}'
+        download = "<p>" + external_link(artifact["download_url"], label, "download-artifact", "artifact-download", "button primary") + "</p>"
+    else:
+        download = '<p class="quiet">Historical release: the artifact is not published in this repository, so no download is offered here. Use the current stable release instead.</p>'
+    body = f'''<div class="eyebrow">Stable release</div><h1>VanillaCord {html.escape(version)}</h1><p>{html.escape(release.get("summary", "Stable VanillaCord release."))}</p><div class="card"><h2>Download</h2>{download}<p class="quiet">SHA-256: <code>{html.escape(checksum)}</code></p>{bridge}</div><h2>Supported Minecraft releases</h2><p>Supported means this release patched the Mojang server, produced a readable JAR, and booted it on the listed Java runtime during stable qualification.</p>{table}<div class="card"><h2>Automation</h2><div class="link-list">{resource_link(base, 'releases/stable.json', 'stable.json', 'machine-stable-json')}{resource_link(base, 'releases/stable.txt', 'stable.txt', 'machine-stable-text')}{resource_link(base, 'releases/stable-url.txt', 'stable-url.txt', 'machine-stable-url')}</div></div>'''
     return shell(
         f"Release {version}",
         f"VanillaCord {version} release downloads, checksums, and Minecraft compatibility evidence.",
